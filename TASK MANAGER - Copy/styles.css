@@ -1,0 +1,592 @@
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+
+body{
+  font-family:"Segoe UI", sans-serif;
+
+  min-height:100vh;
+
+  padding:15px;
+
+  color:white;
+
+  overflow-x:hidden;
+
+  background:
+  linear-gradient(
+    rgba(0,0,0,0.35),
+    rgba(0,0,0,0.45)
+  ),
+  url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?q=80&w=2070&auto=format&fit=crop");
+
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+}
+
+body::before{
+  content:"";
+
+  position:fixed;
+  inset:0;
+
+  backdrop-filter:blur(2px);
+
+  z-index:-1;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+  width:100%;
+  max-width:1700px;
+  margin:auto;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.header,
+.form-section,
+.table-section,
+.reminder-section{
+
+  background:rgba(5,15,12,0.55);
+
+  border:2px solid #00ff88;
+
+  border-radius:25px;
+
+  backdrop-filter:blur(8px);
+
+  box-shadow:
+  0 0 8px #00ff88,
+  0 0 18px rgba(0,255,136,0.75),
+  0 0 35px rgba(0,255,136,0.45);
+
+  transition:0.3s ease;
+}
+
+.header:hover,
+.form-section:hover,
+.table-section:hover,
+.reminder-section:hover{
+  transform:translateY(-2px);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+  text-align:center;
+
+  padding:30px;
+
+  margin-bottom:20px;
+}
+
+.header h1{
+  font-size:clamp(2rem,5vw,4rem);
+
+  color:#00ff88;
+}
+
+.header p{
+  margin-top:10px;
+
+  color:#f2f2f2;
+
+  font-size:1rem;
+}
+
+/* =========================
+   MAIN GRID
+========================= */
+
+.main{
+  display:grid;
+
+  grid-template-columns:
+  280px
+  1fr
+  320px;
+
+  gap:20px;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.form-section,
+.table-section,
+.reminder-section{
+  padding:20px;
+}
+
+h1,h2,h3,h4,label{
+  color:#00ff88;
+}
+
+h2{
+  margin-bottom:18px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input{
+  width:100%;
+
+  padding:14px;
+
+  margin-bottom:15px;
+
+  border-radius:14px;
+
+  border:
+  1px solid rgba(0,255,136,0.35);
+
+  outline:none;
+
+  background:
+  rgba(255,255,255,0.05);
+
+  color:white;
+
+  font-size:1rem;
+}
+
+input::placeholder{
+  color:#d8d8d8;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button{
+  border:none;
+
+  border-radius:14px;
+
+  padding:12px 16px;
+
+  font-size:1rem;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.25s ease;
+
+  color:white;
+}
+
+button:hover{
+  transform:translateY(-2px);
+}
+
+.buttons,
+.priority-buttons,
+.tab-buttons{
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:20px;
+}
+
+.buttons button,
+.priority-buttons button,
+.tab-buttons button{
+  flex:1;
+}
+
+/* =========================
+   BUTTON COLORS
+========================= */
+
+.add-btn{
+  background:
+  linear-gradient(
+    135deg,
+    #00ff88,
+    #00c853
+  );
+}
+
+.update-btn{
+  background:
+  linear-gradient(
+    135deg,
+    #ffb300,
+    #ff9100
+  );
+}
+
+.high-btn{
+  background:
+  linear-gradient(
+    135deg,
+    #ff1744,
+    #d50000
+  );
+}
+
+.medium-btn{
+  background:
+  linear-gradient(
+    135deg,
+    #ffd600,
+    #ffab00
+  );
+
+  color:black;
+}
+
+.low-btn{
+  background:
+  linear-gradient(
+    135deg,
+    #2979ff,
+    #1565c0
+  );
+}
+
+.edit-btn{
+  background:#ff9800;
+}
+
+.complete-btn{
+  background:#00c853;
+}
+
+.delete-btn{
+  background:#ff1744;
+}
+
+/* =========================
+   TOP CONTROLS
+========================= */
+
+.top-controls{
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  margin-bottom:20px;
+}
+
+#searchInput{
+  flex:1;
+
+  min-width:180px;
+}
+
+.top-controls button:nth-child(2),
+.top-controls button:nth-child(3){
+  background:white;
+  color:black;
+}
+
+/* =========================
+   TABLE SECTION
+========================= */
+
+.table-section{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+
+  border-collapse:collapse;
+
+  border-radius:18px;
+
+  overflow:hidden;
+}
+
+table th{
+  padding:15px;
+
+  text-align:center;
+
+  color:#00ff88;
+
+  background:
+  rgba(0,255,136,0.08);
+
+  border:
+  1px solid rgba(0,255,136,0.30);
+}
+
+table td{
+  padding:15px;
+
+  text-align:center;
+
+  background:
+  rgba(255,255,255,0.03);
+
+  border:
+  1px solid rgba(0,255,136,0.22);
+
+  word-break:break-word;
+}
+
+/* =========================
+   MAIN TASK TABLE
+========================= */
+
+.task-table-wrapper{
+  width:100%;
+  overflow-x:auto;
+}
+
+.task-table{
+  min-width:700px;
+}
+
+/* =========================
+   STORAGE TABLE FIX
+========================= */
+
+.storage-table-wrapper{
+  width:100%;
+  overflow-x:auto;
+
+  border-radius:15px;
+}
+
+.storage-table{
+  width:100%;
+  min-width:100%;
+
+  table-layout:fixed;
+}
+
+.storage-table th,
+.storage-table td{
+  font-size:0.85rem;
+
+  padding:10px;
+
+  word-wrap:break-word;
+}
+
+/* =========================
+   REMINDER
+========================= */
+
+.reminder-card{
+  background:
+  rgba(255,255,255,0.04);
+
+  border:
+  1px solid rgba(0,255,136,0.35);
+
+  border-radius:18px;
+
+  padding:15px;
+
+  margin-bottom:15px;
+}
+
+/* =========================
+   TAB BUTTON
+========================= */
+
+.tab-btn{
+  background:
+  rgba(255,255,255,0.08);
+
+  color:white;
+}
+
+.active-tab{
+  background:
+  linear-gradient(
+    135deg,
+    #00ff88,
+    #00c853
+  );
+}
+
+/* =========================
+   POPUP
+========================= */
+
+@keyframes popAnim{
+
+  0%{
+    transform:
+    translate(-50%, -50%)
+    scale(0.5);
+
+    opacity:0;
+  }
+
+  100%{
+    transform:
+    translate(-50%, -50%)
+    scale(1);
+
+    opacity:1;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:1200px){
+
+  .main{
+    grid-template-columns:1fr;
+  }
+
+  .task-table{
+    min-width:700px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+  body{
+    padding:10px;
+  }
+
+  .main{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .header{
+    padding:20px;
+  }
+
+  .header h1{
+    font-size:2rem;
+  }
+
+  .buttons,
+  .priority-buttons,
+  .tab-buttons,
+  .top-controls{
+    flex-direction:column;
+  }
+
+  button{
+    width:100%;
+  }
+
+  .task-table{
+    min-width:600px;
+  }
+
+  input{
+    font-size:0.95rem;
+  }
+
+  .storage-table th,
+  .storage-table td{
+    font-size:0.75rem;
+    padding:8px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:480px){
+
+  body{
+    padding:6px;
+  }
+
+  .header{
+    padding:18px;
+  }
+
+  .header h1{
+    font-size:1.7rem;
+  }
+
+  .header p{
+    font-size:0.9rem;
+  }
+
+  .form-section,
+  .table-section,
+  .reminder-section{
+    padding:14px;
+  }
+
+  h2{
+    font-size:1.2rem;
+  }
+
+  input{
+    padding:12px;
+
+    font-size:0.85rem;
+  }
+
+  button{
+    padding:11px;
+
+    font-size:0.8rem;
+  }
+
+  .task-table{
+    min-width:520px;
+  }
+
+  table th,
+  table td{
+    padding:10px;
+
+    font-size:0.8rem;
+  }
+
+  .storage-table{
+    min-width:100%;
+  }
+
+  .storage-table th,
+  .storage-table td{
+    font-size:0.7rem;
+    padding:7px;
+  }
+
+  .reminder-card{
+    padding:12px;
+  }
+}
